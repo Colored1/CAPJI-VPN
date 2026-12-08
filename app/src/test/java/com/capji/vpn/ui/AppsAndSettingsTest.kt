@@ -1,6 +1,8 @@
 package com.capji.vpn.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -86,7 +88,7 @@ class AppsScreenTest {
     fun showSystemAppsSwitchRevealsThem() {
         show()
         rule.onNodeWithTag("show_system").assertIsOff()
-        rule.onNodeWithTag("show_system").performClick()
+        rule.onNodeWithTag("show_system").performSemanticsAction(SemanticsActions.OnClick)
         rule.advance()
         rule.advance()
         rule.onNodeWithTag("show_system").assertIsOn()
