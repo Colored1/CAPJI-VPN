@@ -1,8 +1,6 @@
 package com.capji.vpn.ui
 
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsOn
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -49,11 +47,8 @@ class AppsScreenTest {
     private val modes = mutableListOf<SplitMode>()
     private var cleared = 0
 
-    @Before
-    fun freezeClock() {
-        rule.mainClock.autoAdvance = false
-    }
-
+    // No infinite animations on this screen, so the clock runs normally (a frozen clock stops
+    // Switch taps from completing).
     private fun show(
         loading: Boolean = false,
         config: SplitConfig = SplitConfig(SplitMode.BYPASS_SELECTED, setOf("com.whatsapp")),
@@ -88,7 +83,7 @@ class AppsScreenTest {
     fun showSystemAppsSwitchRevealsThem() {
         show()
         rule.onNodeWithTag("show_system").assertIsOff()
-        rule.onNodeWithTag("show_system").performSemanticsAction(SemanticsActions.OnClick)
+        rule.onNodeWithTag("show_system").performClick()
         rule.advance()
         rule.advance()
         rule.onNodeWithTag("show_system").assertIsOn()
