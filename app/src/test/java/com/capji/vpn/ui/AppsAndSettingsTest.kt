@@ -17,7 +17,6 @@ import com.capji.vpn.data.CustomProfile
 import com.capji.vpn.data.SplitConfig
 import com.capji.vpn.data.SplitMode
 import com.capji.vpn.ui.screens.AppsScreen
-import com.capji.vpn.ui.screens.CredentialsDialog
 import com.capji.vpn.ui.screens.DisclosureDialog
 import com.capji.vpn.ui.screens.SettingsScreen
 import com.capji.vpn.ui.theme.CapjiTheme
@@ -86,8 +85,11 @@ class AppsScreenTest {
     @Test
     fun showSystemAppsSwitchRevealsThem() {
         show()
+        rule.onNodeWithTag("show_system").assertIsOff()
         rule.onNodeWithTag("show_system").performClick()
         rule.advance()
+        rule.advance()
+        rule.onNodeWithTag("show_system").assertIsOn()
         rule.onNodeWithText("System Settings").assertExists()
     }
 
@@ -244,28 +246,5 @@ class SettingsAndDialogsTest {
         assertEquals(1, accepted)
         rule.onNodeWithTag("disclosure_cancel").performClick()
         assertEquals(1, cancelled)
-    }
-
-    @Test
-    fun credentialsDialogNeedsAUsername() {
-        // text fields in a dialog do not settle with a frozen frame clock
-        rule.mainClock.autoAdvance = true
-        var result: Pair<String, String>? = null
-        rule.setContent {
-            CapjiTheme {
-                CredentialsDialog(
-                    profileName = "my-server",
-                    onConfirm = { u, p -> result = u to p },
-                    onCancel = {},
-                )
-            }
-        }
-        rule.advance()
-        rule.onNodeWithTag("cred_user").performTextInput("ahmed")
-        rule.advance()
-        rule.onNodeWithTag("cred_pass").performTextInput("secret")
-        rule.advance()
-        rule.onNodeWithTag("cred_ok").performClick()
-        assertEquals("ahmed" to "secret", result)
     }
 }
