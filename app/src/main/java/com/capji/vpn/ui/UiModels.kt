@@ -43,6 +43,7 @@ data class UserPrefs(
     val split: SplitConfig,
     val selection: String,
     val profiles: List<CustomProfile>,
+    val customFeedUrl: String = "",
 )
 
 data class AppUi(val entry: AppEntry, val icon: ImageBitmap?)

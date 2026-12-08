@@ -17,6 +17,7 @@ import com.capji.vpn.data.AppEntry
 import com.capji.vpn.data.CustomProfile
 import com.capji.vpn.data.FailoverQueue
 import com.capji.vpn.data.ProfileImporter
+import com.capji.vpn.data.FeedSources
 import com.capji.vpn.data.ServerRepository
 import com.capji.vpn.data.SettingsStore
 import com.capji.vpn.data.SplitConfig
@@ -50,7 +51,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val app = application
     private val settings = SettingsStore(app)
-    private val repo = ServerRepository(File(app.cacheDir, "vpngate_servers.txt"))
+    private val repo = ServerRepository(
+        cacheFile = File(app.filesDir, "vpngate_servers.csv"),
+        sources = { FeedSources.all(settings.customFeedUrl) },
+        bundled = { readBundledServers(app) },
+    )
     private val manager = ConnectionManager.get(app)
 
     val ownPackage: String = app.packageName
@@ -133,6 +138,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         split = settings.splitConfig,
         selection = settings.selection,
         profiles = settings.customProfiles(),
+        customFeedUrl = settings.customFeedUrl,
     )
 
     private fun refreshPrefs() {
@@ -304,6 +310,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         refreshPrefs()
     }
 
+    /** Saves the custom feed URL (blank = none) and reloads the list from the new set of sources. */
+    fun setCustomFeed(url: String) {
+        settings.customFeedUrl = url.trim()
+        refreshPrefs()
+        viewModelScope.launch { repo.load(force = true) }
+    }
+
     fun openAlwaysOnSettings() = send(UiEvent.OpenAlwaysOnSettings)
 
     fun openPrivacyPolicy() = send(UiEvent.OpenUrl(PRIVACY_POLICY_URL))
@@ -423,3 +436,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val PRIVACY_POLICY_URL = "https://github.com/Colored1/CAPJI-VPN/blob/main/PRIVACY_POLICY.md"
     }
 }
+
+/** The starter pack shipped inside the APK (assets/starter_servers.csv); null if it is missing. */
+private fun readBundledServers(app: Application): String? =
+    try {
+        app.assets.open("starter_servers.csv").bufferedReader(Charsets.UTF_8).use { it.readText() }
+    } catch (_: Exception) {
+        null
+    }

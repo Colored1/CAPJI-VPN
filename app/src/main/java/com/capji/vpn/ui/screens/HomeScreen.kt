@@ -27,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -293,11 +294,17 @@ private fun IpCard(state: HomeUiState, arabic: Boolean, onRefresh: () -> Unit) {
                 Spacer(Modifier.width(10.dp))
                 Text(stringResource(R.string.ip_checking), color = CapjiColors.TextDim, fontSize = 13.sp)
             }
-            IpState.Failed -> Text(
-                stringResource(R.string.ip_failed),
-                color = CapjiColors.Amber,
-                fontSize = 13.sp,
-            )
+            IpState.Failed -> Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.ip_unavailable),
+                    color = CapjiColors.Amber,
+                    fontSize = 14.sp,
+                    modifier = Modifier.weight(1f).testTag("ip_unavailable"),
+                )
+                TextButton(onClick = onRefresh, modifier = Modifier.testTag("ip_retry")) {
+                    Text(stringResource(R.string.ip_retry), color = CapjiColors.Cyan)
+                }
+            }
             is IpState.Loaded -> {
                 val country = Countries.displayName(ip.info.countryCode, arabic, ip.info.countryName)
                 Text(
@@ -308,18 +315,20 @@ private fun IpCard(state: HomeUiState, arabic: Boolean, onRefresh: () -> Unit) {
                     fontFamily = FontFamily.Monospace,
                     modifier = Modifier.testTag("ip_value"),
                 )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = ip.info.flag + "  " + country,
-                    color = CapjiColors.Text,
-                    fontSize = 14.sp,
-                    modifier = Modifier.testTag("ip_country"),
-                )
+                if (ip.info.hasCountry) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = ip.info.flag + "  " + country,
+                        color = CapjiColors.Text,
+                        fontSize = 14.sp,
+                        modifier = Modifier.testTag("ip_country"),
+                    )
+                }
                 if (connected && ip.changed != null) {
                     Spacer(Modifier.height(6.dp))
                     if (ip.changed) {
                         Text(
-                            text = stringResource(R.string.ip_changed, country),
+                            text = if (ip.info.hasCountry) stringResource(R.string.ip_changed, country) else stringResource(R.string.ip_changed_generic),
                             color = CapjiColors.Green,
                             fontSize = 12.sp,
                             modifier = Modifier.testTag("ip_changed"),

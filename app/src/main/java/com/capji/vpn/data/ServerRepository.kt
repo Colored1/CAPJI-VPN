@@ -4,23 +4,39 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Live VPNGate directory with an on-disk cache.
- * The cache keeps the country list usable when VPNGate is slow or blocked on the user's network.
+ * The server directory. It is never empty on a working install:
+ *  1. the on-disk cache (every successful download is saved),
+ *  2. otherwise the starter pack bundled in the APK ([bundled]),
+ *  3. and the network is raced in the background: own mirrors, the user's custom feed, VPNGate.
+ *
+ * Sources start in a staggered ("hedged") way and the first valid list wins, so one blocked
+ * host costs a few seconds at most.
  */
 class ServerRepository(
     private val cacheFile: File,
     private val fetch: (url: String) -> String = { HttpFetcher.get(it) },
     private val now: () -> Long = { System.currentTimeMillis() },
-    private val urls: List<String> = DEFAULT_URLS,
+    private val sources: () -> List<FeedSource> = { FeedSources.defaults() },
+    private val bundled: () -> String? = { null },
+    private val staggerMs: Long = DEFAULT_STAGGER_MS,
 ) {
+    /** Where the list on screen came from. */
+    enum class Origin { LIVE, MIRROR, CACHE, BUNDLED }
+
     sealed interface Status {
         data object Idle : Status
         data object Loading : Status
-        data class Ready(val fromCache: Boolean) : Status
+        data class Ready(val origin: Origin) : Status {
+            val fromCache: Boolean get() = origin == Origin.CACHE
+        }
         data class Error(val reason: Reason) : Status
     }
 
@@ -32,51 +48,92 @@ class ServerRepository(
     private val _status = MutableStateFlow<Status>(Status.Idle)
     val status: StateFlow<Status> = _status.asStateFlow()
 
-    /** Loads the list: from a fresh cache when possible, otherwise from the network (or a stale cache). */
+    private val lock = Mutex()
+    private var origin: Origin = Origin.BUNDLED
+
+    /** Fills the list from the cache or the bundled pack without touching the network. */
+    suspend fun loadLocal() = withContext(Dispatchers.IO) {
+        lock.withLock { ensureLocal() }
+    }
+
+    /**
+     * Loads the list: a fresh cache is enough; otherwise the sources are raced. If every source
+     * fails, the cache or the bundled pack stays on screen (the status says which).
+     */
     suspend fun load(force: Boolean = false) = withContext(Dispatchers.IO) {
-        if (_groups.value.isEmpty()) loadCache()
-        val cacheFresh = cacheFile.exists() && now() - cacheFile.lastModified() < CACHE_TTL_MS
-        if (!force && cacheFresh && _groups.value.isNotEmpty()) {
-            _status.value = Status.Ready(fromCache = true)
-            return@withContext
-        }
-        _status.value = Status.Loading
-        var sawEmpty = false
-        for (url in urls) {
-            try {
-                val parsed = VpnGateParser.parse(fetch(url))
+        lock.withLock {
+            ensureLocal()
+            val cacheFresh = cacheFile.exists() && now() - cacheFile.lastModified() < CACHE_TTL_MS
+            if (!force && cacheFresh && origin != Origin.BUNDLED && _groups.value.isNotEmpty()) {
+                _status.value = Status.Ready(origin)
+                return@withLock
+            }
+            _status.value = Status.Loading
+            val sawEmpty = AtomicBoolean(false)
+            val winner = raceFirst(sources(), staggerMs) { source ->
+                val parsed = VpnGateParser.parse(runInterruptible(Dispatchers.IO) { fetch(source.url) })
                 if (parsed.servers.isEmpty()) {
-                    sawEmpty = true
-                    continue
+                    sawEmpty.set(true)
+                    null
+                } else {
+                    parsed
                 }
+            }
+            if (winner != null) {
+                val (source, parsed) = winner
                 writeCache(parsed)
+                origin = if (source.kind == FeedSource.Kind.OFFICIAL) Origin.LIVE else Origin.MIRROR
                 _groups.value = CountryDirectory.groupByCountry(parsed.servers)
-                _status.value = Status.Ready(fromCache = false)
-                return@withContext
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                // try the next mirror
+                _status.value = Status.Ready(origin)
+            } else {
+                _status.value = when {
+                    _groups.value.isNotEmpty() -> Status.Ready(origin)
+                    sawEmpty.get() -> Status.Error(Reason.EMPTY_LIST)
+                    else -> Status.Error(Reason.NETWORK)
+                }
             }
         }
-        _status.value = when {
-            _groups.value.isNotEmpty() -> Status.Ready(fromCache = true)
-            sawEmpty -> Status.Error(Reason.EMPTY_LIST)
-            else -> Status.Error(Reason.NETWORK)
-        }
     }
+
+    private fun ensureLocal() {
+        if (_groups.value.isNotEmpty()) return
+        if (loadCache()) {
+            origin = Origin.CACHE
+        } else if (loadBundled()) {
+            origin = Origin.BUNDLED
+        } else {
+            return
+        }
+        _status.value = Status.Ready(origin)
+    }
+
+    private fun loadBundled(): Boolean =
+        try {
+            val parsed = bundled()?.let { VpnGateParser.parse(it) }
+            if (parsed != null && parsed.servers.isNotEmpty()) {
+                _groups.value = CountryDirectory.groupByCountry(parsed.servers)
+                true
+            } else {
+                false
+            }
+        } catch (_: Exception) {
+            false
+        }
 
     fun group(code: String): CountryGroup? = _groups.value.firstOrNull { it.code == code.uppercase() }
 
-    private fun loadCache() {
+    private fun loadCache(): Boolean =
         try {
-            if (!cacheFile.exists()) return
-            val parsed = VpnGateParser.parse(cacheFile.readText())
-            if (parsed.servers.isNotEmpty()) _groups.value = CountryDirectory.groupByCountry(parsed.servers)
+            if (!cacheFile.exists()) {
+                false
+            } else {
+                val parsed = VpnGateParser.parse(cacheFile.readText())
+                if (parsed.servers.isNotEmpty()) _groups.value = CountryDirectory.groupByCountry(parsed.servers)
+                parsed.servers.isNotEmpty()
+            }
         } catch (_: Exception) {
-            // corrupt cache: ignore, it will be rewritten
+            false // corrupt cache: ignore, it will be rewritten
         }
-    }
 
     private fun writeCache(parsed: VpnGateParser.Result) {
         try {
@@ -112,10 +169,7 @@ class ServerRepository(
     }
 
     companion object {
-        val DEFAULT_URLS = listOf(
-            "https://www.vpngate.net/api/iphone/",
-            "http://www.vpngate.net/api/iphone/",
-        )
         const val CACHE_TTL_MS = 20 * 60 * 1000L
+        const val DEFAULT_STAGGER_MS = 1_500L
     }
 }

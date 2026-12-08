@@ -26,6 +26,7 @@
     <string name="ip_checking">جاري فحص عنوان IP العام...</string>
     <string name="ip_failed">تعذّرت قراءة عنوان IP العام</string>
     <string name="ip_changed">تم تغيير عنوان IP — حركتك تخرج من %1$s</string>
+    <string name="ip_changed_generic">تغيّر عنوان IP الخاص بك</string>
     <string name="ip_same">لم يتغيّر عنوان IP</string>
     <string name="ip_real">عنوان IP الحالي (غير محمي)</string>
     <string name="ip_unknown_hint">اتصل لتشاهد عنوان IP الجديد والدولة</string>
@@ -58,6 +59,15 @@
     <string name="servers_network_error">تعذّر تحميل قائمة السيرفرات. تحقق من الإنترنت (قد يكون VPNGate محجوباً على هذه الشبكة).</string>
     <string name="servers_empty_error">لم يُرجع الدليل أي سيرفرات صالحة.</string>
     <string name="servers_cached">تُعرض القائمة المحفوظة — تعذّر التحديث.</string>
+    <string name="servers_bundled">تُعرض قائمة البداية المدمجة — تعذّر الوصول لخوادم التحديث. جرّب التحديث لاحقاً.</string>
+    <string name="ip_unavailable">غير متاح حالياً</string>
+    <string name="ip_retry">تحديث</string>
+    <string name="settings_feed">مصدر سيرفرات مخصص</string>
+    <string name="settings_feed_sub">رابط https اختياري (GitHub raw أو Gist) لقائمة بصيغة VPNGate CSV. يُجرَّب أولاً.</string>
+    <string name="settings_feed_hint">https://raw.githubusercontent.com/…</string>
+    <string name="settings_feed_invalid">أدخل رابط https صالحاً.</string>
+    <string name="settings_feed_save">حفظ وتحديث</string>
+    <string name="settings_feed_reset">إعادة الضبط</string>
     <string name="retry">إعادة المحاولة</string>
     <string name="no_results">لا توجد دولة تطابق بحثك</string>
     <string name="best_ping">البنق</string>

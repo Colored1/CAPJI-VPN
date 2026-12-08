@@ -36,6 +36,13 @@ jobs:
       - name: Fetch OpenVPN engine (ics-openvpn + native submodules)
         run: ./scripts/fetch-engine.sh
 
+      - name: Build the bundled starter server pack
+        # assets/starter_servers.csv ships inside the APK so the server list is never empty on first launch.
+        # It is generated from the live VPNGate list (TCP servers are probed from the runner first).
+        run: |
+          mkdir -p app/src/main/assets
+          python3 -I scripts/build_feed.py --starter --per-country 3 --out app/src/main/assets/starter_servers.csv
+
       - name: Unit tests + debug APK
         run: ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug
 

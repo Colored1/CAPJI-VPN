@@ -77,6 +77,8 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.wireguard.tunnel)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.doh)
 
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 

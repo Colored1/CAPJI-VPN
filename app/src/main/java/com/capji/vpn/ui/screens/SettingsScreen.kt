@@ -23,6 +23,8 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.SelectableChipColors
 import androidx.compose.material3.Icon
@@ -31,6 +33,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.capji.vpn.R
 import com.capji.vpn.data.CustomProfile
+import com.capji.vpn.data.FeedUrl
 import com.capji.vpn.data.SettingsStore
 import com.capji.vpn.ui.UserPrefs
 import com.capji.vpn.ui.components.GlassCard
@@ -63,6 +70,7 @@ fun SettingsScreen(
     onDeleteProfile: (CustomProfile) -> Unit,
     onPrivacy: () -> Unit,
     modifier: Modifier = Modifier,
+    onSaveFeed: (String) -> Unit = {},
 ) {
     val chipColors = FilterChipDefaults.filterChipColors(
         selectedContainerColor = CapjiColors.Cyan.copy(alpha = 0.18f),
@@ -130,6 +138,8 @@ fun SettingsScreen(
             )
         }
 
+        FeedCard(current = prefs.customFeedUrl, onSave = onSaveFeed)
+
         SectionTitle(stringResource(R.string.settings_profiles))
         if (prefs.profiles.isEmpty()) {
             Text(
@@ -169,6 +179,59 @@ fun SettingsScreen(
             }
         }
         Spacer(Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun FeedCard(current: String, onSave: (String) -> Unit) {
+    var text by rememberSaveable(current) { mutableStateOf(current) }
+    var invalid by rememberSaveable { mutableStateOf(false) }
+    GlassCard(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.settings_feed), color = CapjiColors.Text, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.settings_feed_sub), color = CapjiColors.TextDim, fontSize = 12.sp)
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = text,
+            onValueChange = { text = it; invalid = false },
+            singleLine = true,
+            isError = invalid,
+            placeholder = { Text(stringResource(R.string.settings_feed_hint), color = CapjiColors.TextDim, fontSize = 13.sp) },
+            shape = RoundedCornerShape(16.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = CapjiColors.Cyan,
+                unfocusedBorderColor = CapjiColors.Border,
+                focusedContainerColor = CapjiColors.Card,
+                unfocusedContainerColor = CapjiColors.Card,
+                cursorColor = CapjiColors.Cyan,
+                focusedTextColor = CapjiColors.Text,
+                unfocusedTextColor = CapjiColors.Text,
+            ),
+            modifier = Modifier.fillMaxWidth().testTag("feed_url"),
+        )
+        if (invalid) {
+            Text(
+                stringResource(R.string.settings_feed_invalid),
+                color = CapjiColors.Red,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(top = 4.dp).testTag("feed_invalid"),
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(
+                onClick = {
+                    when (val r = FeedUrl.validate(text)) {
+                        is FeedUrl.Result.Ok -> { invalid = false; onSave(r.url) }
+                        FeedUrl.Result.Empty -> { invalid = false; onSave("") }
+                        FeedUrl.Result.Invalid -> invalid = true
+                    }
+                },
+                modifier = Modifier.testTag("feed_save"),
+            ) { Text(stringResource(R.string.settings_feed_save), color = CapjiColors.Cyan) }
+            TextButton(
+                onClick = { text = ""; invalid = false; onSave("") },
+                modifier = Modifier.testTag("feed_reset"),
+            ) { Text(stringResource(R.string.settings_feed_reset), color = CapjiColors.TextDim) }
+        }
     }
 }
 

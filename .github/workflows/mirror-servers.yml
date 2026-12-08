@@ -1,0 +1,49 @@
+name: Mirror server list
+
+# Downloads the VPNGate list from a GitHub runner and publishes it on the `data` branch, so the app can
+# fetch it from raw.githubusercontent.com / cdn.jsdelivr.net even where vpngate.net is blocked.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_feed.py
+      - .github/workflows/mirror-servers.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-servers
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build the feed (whole VPNGate list)
+        run: |
+          mkdir -p out
+          python3 -I scripts/build_feed.py --out out/vpngate.csv --meta out/meta.json --min-servers 10
+
+      - name: Publish to the data branch (single commit, no history growth)
+        run: |
+          cd out
+          git init -q
+          git checkout -q -b data
+          git config user.name "capji-feed-bot"
+          git config user.email "capji-feed-bot@users.noreply.github.com"
+          git add vpngate.csv meta.json
+          git commit -q -m "Server list $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+
+      - name: Refresh the jsDelivr cache (best effort)
+        continue-on-error: true
+        run: |
+          curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/${{ github.repository }}@data/vpngate.csv" || true

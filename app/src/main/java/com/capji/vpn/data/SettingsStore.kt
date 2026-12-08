@@ -52,6 +52,11 @@ class SettingsStore(context: Context) {
         get() = prefs.getString(K_LAST_IP, "") ?: ""
         set(v) = prefs.edit().putString(K_LAST_IP, v).apply()
 
+    /** Optional https URL of the user's own server feed (VPNGate CSV format), tried before the defaults. */
+    var customFeedUrl: String
+        get() = prefs.getString(K_FEED, "") ?: ""
+        set(v) = prefs.edit().putString(K_FEED, v).apply()
+
     // ---- custom profiles -------------------------------------------------------------------
 
     fun customProfiles(): List<CustomProfile> {
@@ -113,6 +118,7 @@ class SettingsStore(context: Context) {
         private const val K_SELECTION = "selection"
         private const val K_LAST_COUNTRY = "last_country"
         private const val K_LAST_IP = "last_server_ip"
+        private const val K_FEED = "custom_feed_url"
         private const val K_PROFILE_IDS = "profile_ids"
         private const val K_DISCLOSURE = "disclosure_accepted"
 

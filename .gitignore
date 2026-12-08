@@ -13,3 +13,6 @@ captures/
 *.jks
 # Engine sources are fetched by scripts/fetch-engine.sh (GPL-2.0, upstream: schwabe/ics-openvpn)
 third_party/
+
+# Generated at build time by scripts/build_feed.py --starter
+app/src/main/assets/starter_servers.csv

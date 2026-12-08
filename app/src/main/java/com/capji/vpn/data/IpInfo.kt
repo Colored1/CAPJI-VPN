@@ -3,6 +3,9 @@ package com.capji.vpn.data
 /** Public IP address as seen from the internet, with its country. */
 data class IpInfo(val ip: String, val countryName: String, val countryCode: String) {
     val flag: String get() = Countries.flag(countryCode)
+
+    /** Plain-text services (api.ipify.org, icanhazip.com) only know the address. */
+    val hasCountry: Boolean get() = countryCode.length == 2
 }
 
 /** Parsers for the two supported geolocation endpoints (ipwho.is, then ipapi.co as fallback). */
@@ -18,6 +21,18 @@ object IpInfoParser {
         val code = JsonLite.string(json, "country_code") ?: return null
         val name = JsonLite.string(json, "country") ?: code
         return IpInfo(ip, name, code.uppercase())
+    }
+
+    /** A bare address as returned by api.ipify.org or icanhazip.com; the country is unknown. */
+    fun parsePlainIp(text: String): IpInfo? {
+        val ip = text.trim()
+        if (ip.isEmpty() || ip.length > 45) return null
+        val v4 = Regex("""^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$""").matchEntire(ip)
+        if (v4 != null) {
+            return if (v4.groupValues.drop(1).all { it.toInt() in 0..255 }) IpInfo(ip, "", "") else null
+        }
+        val v6 = ip.contains(':') && ip.all { it.isDigit() || it in 'a'..'f' || it in 'A'..'F' || it == ':' || it == '.' }
+        return if (v6) IpInfo(ip, "", "") else null
     }
 
     /** `{"ip":"1.2.3.4","country_name":"Japan","country_code":"JP", ...}` or `{"error":true,...}` */

@@ -27,8 +27,8 @@ Because of that, please understand:
 
 | Data | Why | Where it goes |
 |---|---|---|
-| Public VPN server list (host, IP, country, speed, OpenVPN configuration) | To show countries and connect | Downloaded from vpngate.net; cached on your device for ~20 minutes |
-| Your public IP address and country | To show the "IP changed" verification card | The app requests `ipwho.is` (or `ipapi.co` as a fallback). These services see the IP address the request comes from — your real IP when disconnected, the relay's IP when connected. We do not receive or store it |
+| Public VPN server list (host, IP, country, speed, OpenVPN configuration) | To show countries and connect | Downloaded from the project mirror (raw.githubusercontent.com / cdn.jsdelivr.net), from vpngate.net, or from a feed URL you enter in Settings; saved on your device so the list works offline. A starter list is also bundled in the app |
+| Your public IP address and country | To show the "IP changed" verification card | The app requests `ipwho.is`, `ipapi.co`, `api.ipify.org` or `icanhazip.com`. Host names are resolved with DNS-over-HTTPS (Cloudflare `1.1.1.1`, Google `dns.google`, Quad9), which see the names of the servers the app contacts, not your traffic. These services see the IP address the request comes from — your real IP when disconnected, the relay's IP when connected. We do not receive or store it |
 | Settings: language, kill switch, auto-reconnect, last selected country | To remember your choices | Stored locally (private app storage) |
 | Split-tunneling choices (package names of apps you selected) | To bypass or include apps | Stored locally. The list of installed launcher apps is read on-device only and never leaves it |
 | Profiles you import (`.ovpn` / WireGuard `.conf`), including a username/password if you type one | To connect to your own server | Stored locally. Never uploaded |
@@ -47,7 +47,9 @@ Because of that, please understand:
 - **ics-openvpn** (GPL-2.0) — OpenVPN engine.
 - **wireguard-android** (Apache-2.0) — WireGuard tunnel.
 - **VPNGate** — public relay list.
-- **ipwho.is / ipapi.co** — public-IP lookup (see above).
+- **GitHub (raw.githubusercontent.com) / jsDelivr** — mirror of the public relay list.
+- **ipwho.is / ipapi.co / ipify / icanhazip** — public-IP lookup (see above).
+- **Cloudflare / Google / Quad9** — DNS-over-HTTPS.
 
 ## Children
 
@@ -91,8 +93,8 @@ Open an issue at <https://github.com/Colored1/CAPJI-VPN/issues>.
 
 | البيانات | السبب | أين تذهب |
 |---|---|---|
-| قائمة السيرفرات العامة (الاسم، IP، الدولة، السرعة، إعدادات OpenVPN) | لعرض الدول والاتصال | تُحمَّل من vpngate.net وتُحفظ مؤقتاً على جهازك نحو 20 دقيقة |
-| عنوان IP العام والدولة | لعرض بطاقة التحقق من تغيّر IP | يطلب التطبيق خدمة `ipwho.is` (أو `ipapi.co` كبديل). هذه الخدمات ترى عنوان IP الذي يخرج منه الطلب: عنوانك الحقيقي عند عدم الاتصال، وعنوان السيرفر عند الاتصال. نحن لا نستلمه ولا نخزّنه |
+| قائمة السيرفرات العامة (الاسم، IP، الدولة، السرعة، إعدادات OpenVPN) | لعرض الدول والاتصال | تُحمَّل من مرآة المشروع (raw.githubusercontent.com / cdn.jsdelivr.net) أو من vpngate.net أو من رابط تدخله في الإعدادات، وتُحفظ على جهازك لتعمل دون إنترنت. كما تتضمن النسخة قائمة بداية مدمجة |
+| عنوان IP العام والدولة | لعرض بطاقة التحقق من تغيّر IP | يطلب التطبيق إحدى الخدمات `ipwho.is` أو `ipapi.co` أو `api.ipify.org` أو `icanhazip.com`. تُحلّ أسماء الخوادم عبر DNS-over-HTTPS (Cloudflare وGoogle وQuad9) وهي ترى أسماء الخوادم التي يتصل بها التطبيق لا حركة بياناتك. هذه الخدمات ترى عنوان IP الذي يخرج منه الطلب: عنوانك الحقيقي عند عدم الاتصال، وعنوان السيرفر عند الاتصال. نحن لا نستلمه ولا نخزّنه |
 | الإعدادات: اللغة، قاطع الاتصال، إعادة الاتصال، آخر دولة | لتذكّر اختياراتك | تُحفظ محلياً في مساحة التطبيق الخاصة |
 | اختيارات تقسيم التطبيقات (أسماء حزم التطبيقات) | لاستثناء تطبيقات أو حصر الـVPN عليها | تُحفظ محلياً. قائمة التطبيقات المثبّتة تُقرأ على الجهاز فقط ولا تغادره |
 | الملفات التي تستوردها (‎.ovpn / WireGuard ‎.conf) وما تكتبه من اسم مستخدم وكلمة مرور | للاتصال بسيرفرك الخاص | تُحفظ محلياً ولا تُرفع أبداً |
@@ -111,7 +113,9 @@ Open an issue at <https://github.com/Colored1/CAPJI-VPN/issues>.
 - **ics-openvpn** (GPL-2.0) — محرك OpenVPN.
 - **wireguard-android** (Apache-2.0) — نفق WireGuard.
 - **VPNGate** — قائمة السيرفرات العامة.
-- **ipwho.is / ipapi.co** — معرفة IP العام (انظر أعلاه).
+- **GitHub / jsDelivr** — مرآة قائمة السيرفرات العامة.
+- **ipwho.is / ipapi.co / ipify / icanhazip** — معرفة IP العام (انظر أعلاه).
+- **Cloudflare / Google / Quad9** — DNS-over-HTTPS.
 
 ## الأطفال
 

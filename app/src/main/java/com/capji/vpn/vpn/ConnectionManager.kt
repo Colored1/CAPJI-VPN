@@ -9,7 +9,7 @@ import com.capji.vpn.data.CustomProfile
 import com.capji.vpn.data.FailoverQueue
 import com.capji.vpn.data.HttpFetcher
 import com.capji.vpn.data.IpInfo
-import com.capji.vpn.data.IpInfoParser
+import com.capji.vpn.data.IpChecker
 import com.capji.vpn.data.ProfileImporter
 import com.capji.vpn.data.SettingsStore
 import com.capji.vpn.data.SplitTunnel
@@ -57,6 +57,7 @@ class ConnectionManager private constructor(context: Context) {
     private var enginePhase = AttemptPolicy.Phase.WAITING
     private var job: Job? = null
     private var ipJob: Job? = null
+    private val ipChecker = IpChecker(fetch = { url, timeoutMs -> HttpFetcher.get(url, timeoutMs) })
     private var wgActive = false
     private var baselineIp: String? = null
 
@@ -139,25 +140,38 @@ class ConnectionManager private constructor(context: Context) {
         resetToDisconnected(error = null)
     }
 
-    /** Looks up the current public IP and country (ipwho.is, then ipapi.co) with a few retries. */
+    /**
+     * Looks up the current public IP: four services are asked (staggered), DoH is used for DNS,
+     * and the whole check is capped (about 9 s). The state can never stay on Loading:
+     * it always ends as Loaded, Failed or Idle.
+     */
     fun refreshIp() {
         ipJob?.cancel()
         ipJob = scope.launch {
             _ip.value = IpState.Loading
-            val info = withContext(Dispatchers.IO) { lookupIpWithRetry(if (_state.value.phase == Phase.CONNECTED) 5 else 3) }
-            if (info == null) {
+            var info: IpInfo? = null
+            try {
+                val attempts = if (_state.value.phase == Phase.CONNECTED) 2 else 1
+                repeat(attempts) {
+                    if (info == null) info = ipChecker.check()
+                }
+            } finally {
+                // Cancelled (a new refresh started) or finished: never leave the spinner behind.
+                if (_ip.value == IpState.Loading) _ip.value = IpState.Failed
+            }
+            val found = info
+            if (found == null) {
                 _ip.value = IpState.Failed
                 return@launch
             }
-            val phase = _state.value.phase
-            when (phase) {
+            when (_state.value.phase) {
                 Phase.DISCONNECTED -> {
-                    baselineIp = info.ip
-                    _ip.value = IpState.Loaded(info, changed = null)
+                    baselineIp = found.ip
+                    _ip.value = IpState.Loaded(found, changed = null)
                 }
                 Phase.CONNECTED -> {
                     val base = baselineIp
-                    _ip.value = IpState.Loaded(info, changed = base?.let { it != info.ip })
+                    _ip.value = IpState.Loaded(found, changed = base?.let { it != found.ip })
                 }
                 Phase.CONNECTING -> _ip.value = IpState.Idle
             }
@@ -445,26 +459,6 @@ class ConnectionManager private constructor(context: Context) {
         SettingsStore.LANG_AR -> true
         SettingsStore.LANG_EN -> false
         else -> Locale.getDefault().language == "ar"
-    }
-
-    private fun lookupIpWithRetry(attempts: Int): IpInfo? {
-        repeat(attempts) { i ->
-            lookupIpOnce()?.let { return it }
-            if (i < attempts - 1) Thread.sleep(1500)
-        }
-        return null
-    }
-
-    private fun lookupIpOnce(): IpInfo? {
-        try {
-            IpInfoParser.parseIpWho(HttpFetcher.get(IpInfoParser.PRIMARY_URL, 6_000, 8_000))?.let { return it }
-        } catch (_: Exception) {
-        }
-        try {
-            IpInfoParser.parseIpApi(HttpFetcher.get(IpInfoParser.FALLBACK_URL, 6_000, 8_000))?.let { return it }
-        } catch (_: Exception) {
-        }
-        return null
     }
 
     companion object {

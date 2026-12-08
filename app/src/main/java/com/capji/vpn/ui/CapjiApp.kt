@@ -141,6 +141,7 @@ fun CapjiApp(vm: MainViewModel, versionName: String) {
                     },
                     onDeleteProfile = vm::deleteProfile,
                     onPrivacy = vm::openPrivacyPolicy,
+                    onSaveFeed = vm::setCustomFeed,
                 )
             }
         }

@@ -26,6 +26,7 @@
     <string name="ip_checking">Checking your public IP…</string>
     <string name="ip_failed">Could not read the public IP</string>
     <string name="ip_changed">IP address changed — your traffic leaves from %1$s</string>
+    <string name="ip_changed_generic">IP address changed</string>
     <string name="ip_same">Your IP did not change</string>
     <string name="ip_real">Your current IP (not protected)</string>
     <string name="ip_unknown_hint">Connect to see your new IP and country</string>
@@ -58,6 +59,15 @@
     <string name="servers_network_error">Could not load the server list. Check your internet connection (VPNGate may be blocked on this network).</string>
     <string name="servers_empty_error">The server directory returned no usable servers.</string>
     <string name="servers_cached">Showing the saved list — could not refresh.</string>
+    <string name="servers_bundled">Showing the built-in starter list — the update servers could not be reached. Tap refresh later.</string>
+    <string name="ip_unavailable">Unavailable right now</string>
+    <string name="ip_retry">Refresh</string>
+    <string name="settings_feed">Custom server feed</string>
+    <string name="settings_feed_sub">Optional https link (GitHub raw or Gist) to a list in VPNGate CSV format. It is tried first.</string>
+    <string name="settings_feed_hint">https://raw.githubusercontent.com/…</string>
+    <string name="settings_feed_invalid">Enter a valid https link.</string>
+    <string name="settings_feed_save">Save and update</string>
+    <string name="settings_feed_reset">Reset</string>
     <string name="retry">Retry</string>
     <string name="no_results">No country matches your search</string>
     <string name="best_ping">Ping</string>

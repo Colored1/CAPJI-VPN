@@ -138,7 +138,9 @@ class DashboardEnglishTest {
     @Test
     fun ipFailureState() {
         show(HomeUiState(ip = IpState.Failed))
-        rule.onNodeWithText(str(R.string.ip_failed)).assertExists()
+        rule.onNodeWithText("Unavailable right now").assertExists()
+        rule.onNodeWithTag("ip_retry").performClick()
+        assertEquals(1, calls.refreshIp)
     }
 
     @Test

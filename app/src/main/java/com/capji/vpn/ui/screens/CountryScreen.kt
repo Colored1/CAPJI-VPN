@@ -130,6 +130,18 @@ fun CountryScreen(
             )
         }
 
+        val origin = (status as? ServerRepository.Status.Ready)?.origin
+        if (groups.isNotEmpty() && (origin == ServerRepository.Origin.CACHE || origin == ServerRepository.Origin.BUNDLED)) {
+            Text(
+                text = stringResource(
+                    if (origin == ServerRepository.Origin.BUNDLED) R.string.servers_bundled else R.string.servers_cached,
+                ),
+                color = CapjiColors.Amber,
+                fontSize = 12.sp,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("servers_notice"),
+            )
+        }
+
         when {
             groups.isEmpty() && loading -> CenterMessage {
                 CircularProgressIndicator(color = CapjiColors.Cyan)
