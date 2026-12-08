@@ -11,8 +11,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.onNode
-import androidx.compose.ui.test.and
 import com.capji.vpn.R
 import com.capji.vpn.data.AppEntry
 import com.capji.vpn.data.CustomProfile
