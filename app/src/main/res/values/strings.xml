@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CAPJI VPN</string>
+
+    <!-- Status -->
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_connected">Connected &amp; Protected</string>
+    <string name="status_reconnecting">Reconnecting…</string>
+    <string name="hint_tap_connect">Tap the power button to connect</string>
+    <string name="hint_tap_disconnect">Tap to disconnect</string>
+    <string name="hint_tap_cancel">Tap to cancel</string>
+    <string name="attempt_progress">Server %1$d of %2$d · %3$s</string>
+    <string name="power_button">Power button</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_countries">Countries</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="selected_country">Selected location</string>
+    <string name="location_auto">Fastest country (auto)</string>
+    <string name="ip_title">Public IP address</string>
+    <string name="ip_checking">Checking your public IP…</string>
+    <string name="ip_failed">Could not read the public IP</string>
+    <string name="ip_changed">IP address changed — your traffic leaves from %1$s</string>
+    <string name="ip_same">Your IP did not change</string>
+    <string name="ip_real">Your current IP (not protected)</string>
+    <string name="ip_unknown_hint">Connect to see your new IP and country</string>
+    <string name="refresh">Refresh</string>
+    <string name="download">Download</string>
+    <string name="upload">Upload</string>
+    <string name="session_data">Session data</string>
+    <string name="duration">Duration</string>
+    <string name="split_tile_title">Split tunneling</string>
+    <string name="split_tile_none">All apps use the VPN</string>
+    <string name="split_tile_bypass">%1$d apps bypass the VPN</string>
+    <string name="split_tile_only">Only %1$d apps use the VPN</string>
+    <string name="kill_tile_title">Kill switch</string>
+    <string name="kill_tile_on">Blocks traffic if the tunnel drops</string>
+    <string name="kill_tile_off">Off</string>
+
+    <!-- Errors -->
+    <string name="err_all_failed">None of the servers answered. Try another country or tap connect again.</string>
+    <string name="err_no_servers">The server list is empty. Open Countries and refresh.</string>
+    <string name="err_lost">The connection was lost.</string>
+    <string name="err_country_unavailable">No servers are available in this country right now. Pick another country.</string>
+    <string name="err_profile">The profile could not be started. Check the file and try again.</string>
+
+    <!-- Countries -->
+    <string name="search_hint">Search country (Arabic or English)</string>
+    <string name="smart_auto_title">Fastest country (auto)</string>
+    <string name="smart_auto_sub">Picks the quickest relays and switches automatically if one fails</string>
+    <string name="servers_count">%1$d servers</string>
+    <string name="loading_servers">Loading live servers…</string>
+    <string name="servers_network_error">Could not load the server list. Check your internet connection (VPNGate may be blocked on this network).</string>
+    <string name="servers_empty_error">The server directory returned no usable servers.</string>
+    <string name="servers_cached">Showing the saved list — could not refresh.</string>
+    <string name="retry">Retry</string>
+    <string name="no_results">No country matches your search</string>
+    <string name="best_ping">Ping</string>
+    <string name="speed">Speed</string>
+    <string name="import_instead">Or import your own profile in Settings</string>
+
+    <!-- Split tunneling screen -->
+    <string name="split_title">Split tunneling</string>
+    <string name="split_mode_bypass">These apps bypass the VPN</string>
+    <string name="split_mode_only">Only these apps use the VPN</string>
+    <string name="split_info_bypass">Switch ON = the app goes around the VPN and uses your normal connection.</string>
+    <string name="split_info_only">Switch ON = the app is routed through the VPN. Others use your normal connection.</string>
+    <string name="split_search_hint">Search apps</string>
+    <string name="split_show_system">Show system apps</string>
+    <string name="split_loading">Loading installed apps…</string>
+    <string name="split_apply_hint">Changes apply the next time you connect.</string>
+    <string name="split_clear">Clear selection</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="language_ar">العربية</string>
+    <string name="language_en">English</string>
+    <string name="language_system">System</string>
+    <string name="settings_kill_switch">Kill switch</string>
+    <string name="settings_kill_switch_sub">Keeps the tunnel interface up while reconnecting so no traffic leaks</string>
+    <string name="settings_auto_reconnect">Auto-reconnect</string>
+    <string name="settings_auto_reconnect_sub">Reconnect automatically if the tunnel drops</string>
+    <string name="settings_always_on">Android Always-on VPN</string>
+    <string name="settings_always_on_sub">Open system VPN settings to block all traffic outside the VPN</string>
+    <string name="settings_import">Import profile</string>
+    <string name="settings_import_sub">OpenVPN (.ovpn) or WireGuard (.conf) for your own server</string>
+    <string name="settings_profiles">My profiles</string>
+    <string name="settings_no_profiles">No imported profiles yet</string>
+    <string name="profile_connect">Connect</string>
+    <string name="profile_delete">Delete</string>
+    <string name="settings_privacy">Privacy policy</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_text">CAPJI VPN %1$s — free, no accounts, no logs. Public relays come from the VPNGate academic project. OpenVPN engine: ics-openvpn (GPL-2.0). WireGuard: wireguard-android.</string>
+    <string name="settings_contact">CAPJI · Creative • Media • Technology</string>
+
+    <!-- Import messages -->
+    <string name="import_ok">Profile imported</string>
+    <string name="import_empty">The file is empty</string>
+    <string name="import_unsupported">Unsupported file. Use an .ovpn or WireGuard .conf file.</string>
+    <string name="import_too_large">The file is too large</string>
+    <string name="import_wg_incomplete">The WireGuard file is missing PrivateKey, PublicKey or Endpoint</string>
+    <string name="import_read_error">Could not read the file</string>
+    <string name="credentials_title">Username and password</string>
+    <string name="credentials_user">Username</string>
+    <string name="credentials_pass">Password</string>
+    <string name="credentials_ok">Connect</string>
+
+    <!-- Dialogs -->
+    <string name="disclosure_title">VPN connection — please read / يرجى القراءة</string>
+    <string name="disclosure_body_en">CAPJI VPN uses Android\'s VpnService only to encrypt your device\'s traffic and route it to the country server you select. We do not log, store or sell your browsing activity, DNS requests or IP address, and we collect no personal data. Android will now ask you to allow a VPN connection.</string>
+    <string name="disclosure_body_ar">يستخدم تطبيق CAPJI VPN خدمة VpnService في أندرويد فقط لتشفير حركة بيانات جهازك وتوجيهها إلى سيرفر الدولة التي تختارها. لا نسجّل ولا نخزّن ولا نبيع نشاط التصفح أو طلبات DNS أو عنوان IP الخاص بك، ولا نجمع أي بيانات شخصية. سيطلب منك أندرويد الآن السماح بإنشاء اتصال VPN.</string>
+    <string name="disclosure_agree">Agree / أوافق</string>
+    <string name="disclosure_cancel">Cancel / إلغاء</string>
+    <string name="permission_denied">VPN permission was not granted</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Notification (also used by the engine notification) -->
+    <string name="notif_title">CAPJI VPN · %1$s</string>
+    <string name="notif_speed">↓ %1$s   ↑ %2$s</string>
+    <string name="notif_disconnect">Disconnect</string>
+    <string name="notif_channel">Active VPN connection</string>
+
+    <!-- Overrides of strings from the OpenVPN engine library -->
+    <string name="notification_title">CAPJI VPN · %s</string>
+    <string name="notification_title_notconnect">CAPJI VPN · Not connected</string>
+    <string name="cancel_connection">Disconnect</string>
+    <string name="app">CAPJI VPN</string>
+</resources>

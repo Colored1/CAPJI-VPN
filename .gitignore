@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+# Engine sources are fetched by scripts/fetch-engine.sh (GPL-2.0, upstream: schwabe/ics-openvpn)
+third_party/

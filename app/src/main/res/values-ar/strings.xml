@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CAPJI VPN</string>
+
+    <!-- Status -->
+    <string name="status_disconnected">غير متصل</string>
+    <string name="status_connecting">جاري الاتصال...</string>
+    <string name="status_connected">متصل ومحمـي</string>
+    <string name="status_reconnecting">جاري إعادة الاتصال...</string>
+    <string name="hint_tap_connect">اضغط زر التشغيل للاتصال</string>
+    <string name="hint_tap_disconnect">اضغط لقطع الاتصال</string>
+    <string name="hint_tap_cancel">اضغط للإلغاء</string>
+    <string name="attempt_progress">السيرفر %1$d من %2$d · %3$s</string>
+    <string name="power_button">زر التشغيل</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_countries">الدول</string>
+    <string name="nav_apps">التطبيقات</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Home -->
+    <string name="selected_country">الموقع المختار</string>
+    <string name="location_auto">أسرع دولة تلقائياً</string>
+    <string name="ip_title">عنوان IP العام</string>
+    <string name="ip_checking">جاري فحص عنوان IP العام...</string>
+    <string name="ip_failed">تعذّرت قراءة عنوان IP العام</string>
+    <string name="ip_changed">تم تغيير عنوان IP — حركتك تخرج من %1$s</string>
+    <string name="ip_same">لم يتغيّر عنوان IP</string>
+    <string name="ip_real">عنوان IP الحالي (غير محمي)</string>
+    <string name="ip_unknown_hint">اتصل لتشاهد عنوان IP الجديد والدولة</string>
+    <string name="refresh">تحديث</string>
+    <string name="download">التنزيل</string>
+    <string name="upload">الرفع</string>
+    <string name="session_data">بيانات الجلسة</string>
+    <string name="duration">مدة الاتصال</string>
+    <string name="split_tile_title">تقسيم التطبيقات</string>
+    <string name="split_tile_none">كل التطبيقات تمر عبر VPN</string>
+    <string name="split_tile_bypass">%1$d تطبيقات خارج VPN</string>
+    <string name="split_tile_only">%1$d تطبيقات فقط عبر VPN</string>
+    <string name="kill_tile_title">قاطع الاتصال (Kill Switch)</string>
+    <string name="kill_tile_on">يحجب الإنترنت إذا انقطع النفق</string>
+    <string name="kill_tile_off">متوقف</string>
+
+    <!-- Errors -->
+    <string name="err_all_failed">لم يستجب أي سيرفر. جرّب دولة أخرى أو اضغط اتصال مرة ثانية.</string>
+    <string name="err_no_servers">قائمة السيرفرات فارغة. افتح الدول واضغط تحديث.</string>
+    <string name="err_lost">انقطع الاتصال.</string>
+    <string name="err_country_unavailable">لا توجد سيرفرات متاحة في هذه الدولة حالياً. اختر دولة أخرى.</string>
+    <string name="err_profile">تعذّر تشغيل الملف. تأكد من الملف وحاول مجدداً.</string>
+
+    <!-- Countries -->
+    <string name="search_hint">ابحث عن دولة (عربي أو إنجليزي)</string>
+    <string name="smart_auto_title">أسرع دولة تلقائياً</string>
+    <string name="smart_auto_sub">يختار أسرع السيرفرات وينتقل تلقائياً إذا فشل أحدها</string>
+    <string name="servers_count">%1$d سيرفر</string>
+    <string name="loading_servers">جاري تحميل السيرفرات الحية...</string>
+    <string name="servers_network_error">تعذّر تحميل قائمة السيرفرات. تحقق من الإنترنت (قد يكون VPNGate محجوباً على هذه الشبكة).</string>
+    <string name="servers_empty_error">لم يُرجع الدليل أي سيرفرات صالحة.</string>
+    <string name="servers_cached">تُعرض القائمة المحفوظة — تعذّر التحديث.</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="no_results">لا توجد دولة تطابق بحثك</string>
+    <string name="best_ping">البنق</string>
+    <string name="speed">السرعة</string>
+    <string name="import_instead">أو استورد ملفك الخاص من الإعدادات</string>
+
+    <!-- Split tunneling screen -->
+    <string name="split_title">تقسيم التطبيقات</string>
+    <string name="split_mode_bypass">هذه التطبيقات خارج VPN</string>
+    <string name="split_mode_only">هذه التطبيقات فقط عبر VPN</string>
+    <string name="split_info_bypass">التفعيل = التطبيق يتجاوز VPN ويستخدم اتصالك العادي.</string>
+    <string name="split_info_only">التفعيل = التطبيق يمر عبر VPN، وباقي التطبيقات تستخدم اتصالك العادي.</string>
+    <string name="split_search_hint">ابحث عن تطبيق</string>
+    <string name="split_show_system">إظهار تطبيقات النظام</string>
+    <string name="split_loading">جاري تحميل التطبيقات المثبّتة...</string>
+    <string name="split_apply_hint">التغييرات تُطبَّق عند الاتصال التالي.</string>
+    <string name="split_clear">مسح التحديد</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="language_ar">العربية</string>
+    <string name="language_en">English</string>
+    <string name="language_system">النظام</string>
+    <string name="settings_kill_switch">قاطع الاتصال (Kill Switch)</string>
+    <string name="settings_kill_switch_sub">يُبقي واجهة النفق مفتوحة أثناء إعادة الاتصال حتى لا يتسرب أي اتصال</string>
+    <string name="settings_auto_reconnect">إعادة الاتصال التلقائي</string>
+    <string name="settings_auto_reconnect_sub">يعيد الاتصال تلقائياً إذا انقطع النفق</string>
+    <string name="settings_always_on">VPN الدائم في أندرويد</string>
+    <string name="settings_always_on_sub">افتح إعدادات VPN في النظام لحجب كل الاتصالات خارج VPN</string>
+    <string name="settings_import">استيراد ملف اتصال</string>
+    <string name="settings_import_sub">OpenVPN (.ovpn) أو WireGuard (.conf) لسيرفرك الخاص</string>
+    <string name="settings_profiles">ملفاتي</string>
+    <string name="settings_no_profiles">لا توجد ملفات مستوردة بعد</string>
+    <string name="profile_connect">اتصال</string>
+    <string name="profile_delete">حذف</string>
+    <string name="settings_privacy">سياسة الخصوصية</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="settings_about_text">CAPJI VPN %1$s — مجاني، بدون حسابات وبدون سجلات. السيرفرات العامة من مشروع VPNGate الأكاديمي. محرك OpenVPN: ics-openvpn (GPL-2.0). WireGuard: wireguard-android.</string>
+    <string name="settings_contact">كابجي · إبداع • إعلام • تقنية</string>
+
+    <!-- Import messages -->
+    <string name="import_ok">تم استيراد الملف</string>
+    <string name="import_empty">الملف فارغ</string>
+    <string name="import_unsupported">ملف غير مدعوم. استخدم ملف ‎.ovpn‎ أو WireGuard ‎.conf‎.</string>
+    <string name="import_too_large">الملف كبير جداً</string>
+    <string name="import_wg_incomplete">ملف WireGuard ينقصه PrivateKey أو PublicKey أو Endpoint</string>
+    <string name="import_read_error">تعذّرت قراءة الملف</string>
+    <string name="credentials_title">اسم المستخدم وكلمة المرور</string>
+    <string name="credentials_user">اسم المستخدم</string>
+    <string name="credentials_pass">كلمة المرور</string>
+    <string name="credentials_ok">اتصال</string>
+
+    <!-- Dialogs -->
+    <string name="disclosure_title">اتصال VPN — يرجى القراءة / Please read</string>
+    <string name="disclosure_body_en">CAPJI VPN uses Android\'s VpnService only to encrypt your device\'s traffic and route it to the country server you select. We do not log, store or sell your browsing activity, DNS requests or IP address, and we collect no personal data. Android will now ask you to allow a VPN connection.</string>
+    <string name="disclosure_body_ar">يستخدم تطبيق CAPJI VPN خدمة VpnService في أندرويد فقط لتشفير حركة بيانات جهازك وتوجيهها إلى سيرفر الدولة التي تختارها. لا نسجّل ولا نخزّن ولا نبيع نشاط التصفح أو طلبات DNS أو عنوان IP الخاص بك، ولا نجمع أي بيانات شخصية. سيطلب منك أندرويد الآن السماح بإنشاء اتصال VPN.</string>
+    <string name="disclosure_agree">أوافق / Agree</string>
+    <string name="disclosure_cancel">إلغاء / Cancel</string>
+    <string name="permission_denied">لم يتم منح إذن VPN</string>
+    <string name="close">إغلاق</string>
+    <string name="cancel">إلغاء</string>
+
+    <!-- Notification (also used by the engine notification) -->
+    <string name="notif_title">CAPJI VPN · %1$s</string>
+    <string name="notif_speed">↓ %1$s   ↑ %2$s</string>
+    <string name="notif_disconnect">قطع الاتصال</string>
+    <string name="notif_channel">اتصال VPN نشط</string>
+
+    <!-- Overrides of strings from the OpenVPN engine library -->
+    <string name="notification_title">CAPJI VPN · %s</string>
+    <string name="notification_title_notconnect">CAPJI VPN · غير متصل</string>
+    <string name="cancel_connection">قطع الاتصال</string>
+    <string name="app">CAPJI VPN</string>
+</resources>

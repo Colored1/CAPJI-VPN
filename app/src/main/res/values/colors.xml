@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="capji_bg">#FF0B0F19</color>
+    <color name="capji_card">#FF131A2B</color>
+    <color name="capji_card_border">#FF1E293B</color>
+    <color name="capji_idle">#FF64748B</color>
+    <color name="capji_idle_dark">#FF1E293B</color>
+    <color name="capji_cyan">#FF00E5FF</color>
+    <color name="capji_blue">#FF2979FF</color>
+    <color name="capji_green">#FF00E676</color>
+    <color name="capji_teal">#FF00BFA5</color>
+    <color name="capji_amber">#FFFFB300</color>
+    <color name="capji_red">#FFFF5252</color>
+    <color name="capji_text">#FFE8EEF9</color>
+    <color name="capji_text_dim">#FF94A3B8</color>
+    <color name="ic_launcher_background">#FF0B0F19</color>
+</resources>
