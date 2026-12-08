@@ -248,6 +248,8 @@ class SettingsAndDialogsTest {
 
     @Test
     fun credentialsDialogNeedsAUsername() {
+        // text fields in a dialog do not settle with a frozen frame clock
+        rule.mainClock.autoAdvance = true
         var result: Pair<String, String>? = null
         rule.setContent {
             CapjiTheme {

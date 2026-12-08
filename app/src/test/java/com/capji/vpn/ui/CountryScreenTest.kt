@@ -72,8 +72,8 @@ class CountryScreenTest {
         for (code in listOf("JP", "GB", "US", "KR", "DE")) {
             rule.onNodeWithTag("country_$code").assertExists()
         }
-        rule.onNodeWithTag("count_JP").assertTextEquals(str(R.string.servers_count, 3))
-        rule.onNodeWithTag("count_GB").assertTextEquals(str(R.string.servers_count, 2))
+        rule.onNodeWithTag("count_JP", useUnmergedTree = true).assertTextEquals(str(R.string.servers_count, 3))
+        rule.onNodeWithTag("count_GB", useUnmergedTree = true).assertTextEquals(str(R.string.servers_count, 2))
         rule.onNodeWithText(str(R.string.smart_auto_title)).assertExists()
     }
 
@@ -189,7 +189,7 @@ class CountryScreenArabicTest {
         }
         rule.advance()
         rule.onNodeWithText("أسرع دولة تلقائياً").assertExists()
-        rule.onNodeWithTag("count_JP").assertTextEquals(str(R.string.servers_count, 3))
+        rule.onNodeWithTag("count_JP", useUnmergedTree = true).assertTextEquals(str(R.string.servers_count, 3))
         rule.onNodeWithText(Countries.nameAr("JP")).assertExists()
     }
 }
