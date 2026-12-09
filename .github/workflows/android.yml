@@ -41,7 +41,7 @@ jobs:
         # It is generated from the live VPNGate list (TCP servers are probed from the runner first).
         run: |
           mkdir -p app/src/main/assets
-          python3 -I scripts/build_feed.py --starter --per-country 3 --out app/src/main/assets/starter_servers.csv
+          python3 -I scripts/build_feed.py --starter --per-country 3 --min-total 18 --out app/src/main/assets/starter_servers.csv
 
       - name: Unit tests + debug APK
         run: ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug

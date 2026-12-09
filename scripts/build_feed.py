@@ -122,7 +122,7 @@ def probe_all(rows):
         list(pool.map(probe, rows))
 
 
-def starter(rows, per_country):
+def starter(rows, per_country, min_total=0):
     probe_all(rows)
     picked, missing = [], []
     for code in PRIORITY:
@@ -132,6 +132,19 @@ def starter(rows, per_country):
         if not pool:
             missing.append(code)
         picked.extend(pool[:per_country])
+    # Not every priority country has a server right now: top up with the best of the rest
+    if len(picked) < min_total:
+        chosen = {id(r) for r in picked}
+        rest = [r for r in rows if id(r) not in chosen and r.reachable is not False]
+        rest.sort(key=lambda r: (r.reachable is True, r.score), reverse=True)
+        per = {}
+        for r in rest:
+            if len(picked) >= min_total:
+                break
+            if per.get(r.country, 0) >= per_country:
+                continue
+            per[r.country] = per.get(r.country, 0) + 1
+            picked.append(r)
     return picked, missing
 
 
@@ -149,6 +162,8 @@ def main():
     ap.add_argument("--input")
     ap.add_argument("--starter", action="store_true")
     ap.add_argument("--per-country", type=int, default=3)
+    ap.add_argument("--min-total", type=int, default=0,
+                    help="starter pack: top up with other countries until it has this many servers")
     ap.add_argument("--min-servers", type=int, default=10,
                     help="a source with fewer usable servers is ignored")
     ap.add_argument("--meta", help="also write a small JSON summary here")
@@ -161,7 +176,7 @@ def main():
 
     missing = []
     if args.starter:
-        rows, missing = starter(rows, args.per_country)
+        rows, missing = starter(rows, args.per_country, args.min_total)
         if not rows:
             print("ERROR: starter pack would be empty", file=sys.stderr)
             return 1

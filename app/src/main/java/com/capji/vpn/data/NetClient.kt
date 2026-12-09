@@ -47,7 +47,9 @@ object NetClient {
     /** Client with strict timeouts: a dead source fails in about [timeoutMs] and the next one starts. */
     fun buildClient(resolver: HostResolver = resolver(), timeoutMs: Long = 6_000): OkHttpClient =
         OkHttpClient.Builder()
-            .dns { host -> resolver.lookup(host) }
+            .dns(object : Dns {
+                override fun lookup(hostname: String): List<InetAddress> = resolver.lookup(hostname)
+            })
             .connectTimeout(timeoutMs, TimeUnit.MILLISECONDS)
             .readTimeout(timeoutMs, TimeUnit.MILLISECONDS)
             .writeTimeout(timeoutMs, TimeUnit.MILLISECONDS)
