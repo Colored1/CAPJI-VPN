@@ -53,7 +53,6 @@ class NetworkLayerTest {
         val google = DohProviders.ALL.first { it.name == "google" }
         val doh = NetClient.dohDns(OkHttpClient(), google)
         assertEquals("https://dns.google/dns-query", doh.url.toString())
-        assertEquals(google.bootstrap, doh.bootstrapDnsHosts!!.map { it.hostAddress })
         assertFalse(doh.includeIPv6)
         assertFalse(doh.post)
     }

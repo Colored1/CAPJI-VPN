@@ -42,7 +42,7 @@ class CountryScreenTest {
 
     private fun show(
         groups: List<CountryGroup> = sampleGroups(),
-        status: ServerRepository.Status = ServerRepository.Status.Ready(fromCache = false),
+        status: ServerRepository.Status = ServerRepository.Status.Ready(ServerRepository.Origin.LIVE),
         selection: String = "AUTO",
     ) {
         rule.setContent {
@@ -179,7 +179,7 @@ class CountryScreenArabicTest {
             CapjiTheme {
                 CountryScreen(
                     groups = sampleGroups(),
-                    status = ServerRepository.Status.Ready(fromCache = false),
+                    status = ServerRepository.Status.Ready(ServerRepository.Origin.LIVE),
                     selection = "AUTO",
                     onSelectAuto = {},
                     onSelectCountry = {},
