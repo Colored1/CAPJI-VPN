@@ -1,0 +1,17 @@
+{
+  "generated": "2026-12-12T04:22:47Z",
+  "servers": 98,
+  "countries": [
+    "CA",
+    "GB",
+    "ID",
+    "JP",
+    "KR",
+    "RO",
+    "RU",
+    "TH",
+    "US"
+  ],
+  "source": "https://www.vpngate.net/api/iphone/",
+  "missing_priority": []
+}
